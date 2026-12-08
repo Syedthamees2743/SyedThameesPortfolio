@@ -1152,6 +1152,8 @@ body.has-cursor [data-cursor] {
   height: 100%;
   object-fit: cover;
   filter: grayscale(1) brightness(0.85);
+  transition: filter 0.8s var(--ease), transform 0.8s var(--ease-cinematic);
+  will-change: filter, transform;
 }
 
 .about-fig figcaption {
@@ -1162,6 +1164,13 @@ body.has-cursor [data-cursor] {
   font-size: 9px;
   letter-spacing: 0.18em;
   color: var(--ink);
+}
+
+@media (hover: hover) and (min-width: 900px) {
+  .about-fig:hover img {
+    filter: grayscale(0) brightness(0.95);
+    transform: scale(1.02);
+  }
 }
 
 .about-copy p {
