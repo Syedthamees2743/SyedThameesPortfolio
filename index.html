@@ -77,7 +77,6 @@
             <span class="si-num">01</span><span class="si-name">ABOUT</span>
           </div>
 
-          <!-- Instant Dark / Light Mode Button -->
           <button class="theme-btn" id="themeToggle" type="button" aria-label="Toggle Theme">
             <svg id="themeIcon" viewBox="0 0 24 24">
               <path
@@ -255,7 +254,6 @@
           </div>
         </div>
 
-        <!-- Number Counters In Horizontal Boxes -->
         <div class="about-stats">
           <div class="stat-box">
             <b class="stat-num"><span data-count="3">0</span><i>+</i></b>
@@ -301,7 +299,7 @@
         </div>
       </section>
 
-      <!-- TECHNOLOGY SECTION (ALL 15 ICONS) -->
+      <!-- TECHNOLOGY SECTION -->
       <section class="sec" id="technology">
         <header class="sec-head">
           <span class="sh-num">03</span><span class="sh-name">Technology — The Stack</span><span class="sh-line"></span>
@@ -320,7 +318,7 @@
         </div>
       </section>
 
-      <!-- WORK / CASE STUDY SECTION -->
+      <!-- WORK / CASE STUDY SECTION (VERTICAL STACKED CARDS) -->
       <section id="work">
         <div class="work-head">
           <header class="sec-head" style="margin-bottom: 0">
@@ -349,7 +347,18 @@
                 <div>BUILT WITH<br /><b>Django · DRF · React · PostgreSQL</b></div>
                 <div>STATUS<br /><b>Delivered — Aug 2026</b></div>
               </div>
-              <div class="cs-hint" aria-hidden="true">THE CASE PANS SIDEWAYS</div>
+              <div class="proj-actions rv">
+                <a
+                  class="btn magnetic"
+                  href="https://github.com/Syedthamees2743/smart-it-helpdesk-ticket-management"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <span>GitHub</span>
+                  <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg>
+                </a>
+              </div>
+              <div class="cs-hint" aria-hidden="true">SCROLL TO STACK</div>
             </article>
 
             <!-- 02 PROBLEM -->
@@ -728,183 +737,213 @@
                 </div>
               </div>
             </article>
-          </div>
-          <div class="case-ui" aria-hidden="true">
-            <span id="caseIdx">01</span>
-            <span class="case-bar"><i id="caseFill"></i></span><span>08</span>
-          </div>
-        </div>
 
-        <!-- OTHER PROJECTS -->
-        <div class="other">
-          <!-- PROJECT 02: RAILWAY RESERVATION SYSTEM -->
-          <article class="proj" id="projRail">
-            <div class="proj-head">
-              <span class="proj-num">PROJECT / 02 — TRANSACTIONAL DATABASE SYSTEM</span>
-              <span class="proj-meta" style="color: var(--accent)">STATUS // DEPARTED</span>
-            </div>
-            <h3 class="proj-title">
-              RAILWAY <span class="serif">Reservation System</span>
-            </h3>
+            <!-- 09 PROJECT 02: RAILWAY RESERVATION SYSTEM -->
+            <article class="panel p-railway" id="projRail">
+              <div class="p-head">
+                <span class="p-num">09</span>
+                <span class="p-label">Project 02 — Transactional System</span>
+                <span class="p-rule"></span>
+              </div>
+              <h3 class="proj-title rv">
+                RAILWAY <span class="serif">Reservation System</span>
+              </h3>
 
-            <div class="route" aria-hidden="true">
-              <div class="rline"></div>
-              <div class="rline-progress" id="railProg"></div>
-              <div id="trainDot"></div>
-              <div class="station" style="left: 0%">
-                <i></i><span class="s-code">ERS</span><span class="s-name">KOCHI</span>
-              </div>
-              <div class="station" style="left: 25%">
-                <i></i><span class="s-code">TCR</span><span class="s-name">THRISSUR</span>
-              </div>
-              <div class="station" style="left: 50%">
-                <i></i><span class="s-code">PGT</span><span class="s-name">PALAKKAD</span>
-              </div>
-              <div class="station" style="left: 75%">
-                <i></i><span class="s-code">CBE</span><span class="s-name">COIMBATORE</span>
-              </div>
-              <div class="station" style="left: calc(100% - 2px)">
-                <i></i><span class="s-code">MAS</span><span class="s-name">CHENNAI</span>
-              </div>
-            </div>
-
-            <div class="pr-grid">
-              <div>
-                <p class="proj-desc">
-                  A full-scale railway reservation flow engineered around strict
-                  transactional database integrity — resolving concurrency
-                  challenges during live coach booking, seat inventory matrix
-                  allocation, automated waiting list escalations, and ticket
-                  cancellation audits.
-                </p>
-                <div class="proj-tech">
-                  <span>PYTHON</span>
-                  <span>DJANGO ORM</span>
-                  <span>POSTGRESQL</span>
-                  <span>ATOMIC TRANSACTIONS</span>
-                  <span>JAVASCRIPT</span>
+              <div class="route rv" aria-hidden="true">
+                <div class="rline"></div>
+                <div class="rline-progress" id="railProg"></div>
+                <div id="trainDot"></div>
+                <div class="station" style="left: 0%">
+                  <i></i><span class="s-code">ERS</span><span class="s-name">KOCHI</span>
                 </div>
+                <div class="station" style="left: 25%">
+                  <i></i><span class="s-code">TCR</span><span class="s-name">THRISSUR</span>
+                </div>
+                <div class="station" style="left: 50%">
+                  <i></i><span class="s-code">PGT</span><span class="s-name">PALAKKAD</span>
+                </div>
+                <div class="station" style="left: 75%">
+                  <i></i><span class="s-code">CBE</span><span class="s-name">COIMBATORE</span>
+                </div>
+                <div class="station" style="left: calc(100% - 2px)">
+                  <i></i><span class="s-code">MAS</span><span class="s-name">CHENNAI</span>
+                </div>
+              </div>
 
-                <div class="ticket-stub">
-                  <div class="ts-main">
-                    <span class="mono">AUTHENTICATED BOARDING PASS // SYSTEM GENERATED</span>
-                    <b>PNR 4265-8821-90</b>
-                    <div class="ts-details">
-                      <span>TRAIN: 12678 / INTERCITY EXP</span>
-                      <span>ORIGIN: ERS ➔ MAS</span>
+              <div class="pr-grid">
+                <div>
+                  <p class="proj-desc rv">
+                    A full-scale railway reservation flow engineered around strict
+                    transactional database integrity — resolving concurrency
+                    challenges during live coach booking, seat inventory matrix
+                    allocation, automated waiting list escalations, and ticket
+                    cancellation audits.
+                  </p>
+                  <div class="proj-tech rv">
+                    <span>PYTHON</span>
+                    <span>DJANGO ORM</span>
+                    <span>POSTGRESQL</span>
+                    <span>ATOMIC TRANSACTIONS</span>
+                    <span>JAVASCRIPT</span>
+                  </div>
+
+                  <div class="proj-actions rv">
+                    <a
+                      class="btn magnetic"
+                      href="https://github.com/Syedthamees2743"
+                      target="_blank"
+                      rel="noopener"
+                    >
+                      <span>GitHub</span>
+                      <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg>
+                    </a>
+                  </div>
+
+                  <div class="ticket-stub rv">
+                    <div class="ts-main">
+                      <span class="mono">AUTHENTICATED BOARDING PASS // SYSTEM GENERATED</span>
+                      <b>PNR 4265-8821-90</b>
+                      <div class="ts-details">
+                        <span>TRAIN: 12678 / INTERCITY EXP</span>
+                        <span>ORIGIN: ERS ➔ MAS</span>
+                      </div>
+                    </div>
+                    <div class="ts-side">
+                      <span>CLASS</span><b>3A</b> <span>COACH</span><b>B-2</b>
+                      <span>BERTH</span><b>42 (MB)</b>
                     </div>
                   </div>
-                  <div class="ts-side">
-                    <span>CLASS</span><b>3A</b> <span>COACH</span><b>B-2</b>
-                    <span>BERTH</span><b>42 (MB)</b>
+                </div>
+
+                <figure class="r-img rail-video-wrap rv" data-cursor="VIEW PROJECT">
+                  <video
+                    id="railVideo"
+                    class="rail-video"
+                    autoplay
+                    muted
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="./assets/images/django.jpg"
+                    aria-label="Railway Reservation System project preview"
+                  >
+                    <source src="./assets/images/Django Project.mp4" type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
+
+                  <div class="rail-curve rail-curve-1"></div>
+                  <div class="rail-curve rail-curve-2"></div>
+                  <div class="video-overlay"></div>
+
+                  <div class="video-badge">
+                    <span class="video-dot"></span>
+                    LIVE PROJECT PREVIEW
+                  </div>
+                </figure>
+              </div>
+            </article>
+
+            <!-- 10 PROJECT 03: STOCK MARKET PREDICTION & TRACKER -->
+            <article class="panel p-stock" id="projStock">
+              <div class="p-head">
+                <span class="p-num">10</span>
+                <span class="p-label">Project 03 — Data Intelligence</span>
+                <span class="p-rule"></span>
+              </div>
+              <div class="p-stock-head">
+                <div>
+                  <h3 class="proj-title rv">
+                    STOCK MARKET <span class="serif">Prediction &amp; Tracker</span>
+                  </h3>
+                  <p class="proj-desc rv" style="margin-top: 12px">
+                    A comprehensive financial monitoring suite featuring automated
+                    historical data ingestion, statistical trend forecast projections,
+                    and an interactive real-time dashboard engineered with sub-second
+                    chart rendering.
+                  </p>
+                  <div class="proj-tech rv">
+                    <span>PYTHON</span>
+                    <span>DJANGO REST</span>
+                    <span>REACT.JS</span>
+                    <span>PREDICTIVE MODELS</span>
+                    <span>CHART VISUALS</span>
                   </div>
                 </div>
-              </div>
 
-              <figure class="r-img rail-video-wrap" data-cursor="VIEW PROJECT">
-                <video
-                  id="railVideo"
-                  class="rail-video"
-                  autoplay
-                  muted
-                  loop
-                  playsinline
-                  preload="metadata"
-                  poster="./assets/images/railway-poster.jpg"
-                  aria-label="Railway Reservation System project preview"
-                >
-                  <source src="./assets/images/Django Project.mp4" type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
-
-                <div class="rail-curve rail-curve-1"></div>
-                <div class="rail-curve rail-curve-2"></div>
-                <div class="video-overlay"></div>
-
-                <div class="video-badge">
-                  <span class="video-dot"></span>
-                  LIVE PROJECT PREVIEW
-                </div>
-              </figure>
-            </div>
-          </article>
-
-          <!-- PROJECT 03: STOCK MARKET PREDICTION & TRACKER -->
-          <article class="proj" id="projStock" style="border-bottom: none">
-            <div class="proj-head">
-              <span class="proj-num">PROJECT / 03 — DATA INTELLIGENCE & FORECASTING</span>
-              <span class="proj-meta" style="color: var(--accent)">REALTIME SIMULATION // LIVE</span>
-            </div>
-            <h3 class="proj-title">
-              STOCK MARKET <span class="serif">Prediction &amp; Tracker</span>
-            </h3>
-            <p class="proj-desc">
-              A comprehensive financial monitoring suite featuring automated
-              historical data ingestion, statistical trend forecast projections,
-              and an interactive real-time dashboard engineered with sub-second
-              chart rendering.
-            </p>
-            <div class="proj-tech">
-              <span>PYTHON</span>
-              <span>DJANGO REST</span>
-              <span>REACT.JS</span>
-              <span>PREDICTIVE MODELS</span>
-              <span>CHART VISUALS</span>
-            </div>
-
-            <div class="chart-wrap">
-              <svg id="stockSvg" viewBox="0 0 900 380" role="img" aria-label="Market trend chart with projection">
-                <defs>
-                  <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.25" />
-                    <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
-                  </linearGradient>
-                </defs>
-                <path class="sg" d="M0,76 H900 M0,152 H900 M0,228 H900 M0,304 H900" />
-                <path class="sg" d="M112,0 V380 M225,0 V380 M337,0 V380 M450,0 V380 M562,0 V380 M675,0 V380 M787,0 V380" />
-                <text class="sl" x="12" y="70">24,850.00</text>
-                <text class="sl" x="12" y="146">24,620.00</text>
-                <text class="sl" x="12" y="222">24,380.00</text>
-                <text class="sl" x="12" y="298">24,100.00</text>
-
-                <path
-                  id="stockAreaF"
-                  fill="url(#chartGlow)"
-                  d="M30,318 L100,286 L170,300 L240,252 L310,266 L380,214 L450,230 L520,176 L590,192 L660,128 L730,142 L800,88 L860,58 L860,372 L30,372 Z"
-                />
-                <path
-                  id="stockLine"
-                  d="M30,318 L100,286 L170,300 L240,252 L310,266 L380,214 L450,230 L520,176 L590,192 L660,128 L730,142 L800,88 L860,58"
-                />
-                <path id="stockProj" d="M860,58 L898,38" />
-
-                <circle class="sp-pt" cx="240" cy="252" r="4" />
-                <circle class="sp-pt" cx="450" cy="230" r="4" />
-                <circle class="sp-pt" cx="660" cy="128" r="4" />
-                <circle class="sp-pt" cx="860" cy="58" r="4" />
-                <text class="sl" x="60" y="368">09:15 AM</text>
-                <text class="sl" x="430" y="368">12:30 PM</text>
-                <text class="sl" x="812" y="368">03:30 PM</text>
-              </svg>
-
-              <div class="tick-col" aria-hidden="true">
-                <div class="tk">
-                  <span class="mono">NIFTY 50</span><span class="tk-v" data-tk="24">—</span>
-                </div>
-                <div class="tk">
-                  <span class="mono">SENSEX</span><span class="tk-v" data-tk="81">—</span>
-                </div>
-                <div class="tk">
-                  <span class="mono">BANK NIFTY</span><span class="tk-v" data-tk="51">—</span>
-                </div>
-                <div class="tk">
-                  <span class="mono">INFOSYS</span><span class="tk-v" data-tk="1">—</span>
+                <div class="proj-actions rv" style="margin-top: 0">
+                  <a
+                    class="btn magnetic"
+                    href="https://github.com/Syedthamees2743"
+                    target="_blank"
+                    rel="noopener"
+                  >
+                    <span>GitHub</span>
+                    <svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" /></svg>
+                  </a>
                 </div>
               </div>
-              <p class="mono feed-note">PREDICTIVE TREND ENGINE // CONFIDENCE SCORE: 94.2%</p>
-            </div>
-          </article>
+
+              <div class="chart-wrap rv" style="margin-top: 2.5vh">
+                <svg id="stockSvg" viewBox="0 0 900 380" role="img" aria-label="Market trend chart with projection">
+                  <defs>
+                    <linearGradient id="chartGlow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.25" />
+                      <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <path class="sg" d="M0,76 H900 M0,152 H900 M0,228 H900 M0,304 H900" />
+                  <path class="sg" d="M112,0 V380 M225,0 V380 M337,0 V380 M450,0 V380 M562,0 V380 M675,0 V380 M787,0 V380" />
+                  <text class="sl" x="12" y="70">24,850.00</text>
+                  <text class="sl" x="12" y="146">24,620.00</text>
+                  <text class="sl" x="12" y="222">24,380.00</text>
+                  <text class="sl" x="12" y="298">24,100.00</text>
+
+                  <path
+                    id="stockAreaF"
+                    fill="url(#chartGlow)"
+                    d="M30,318 L100,286 L170,300 L240,252 L310,266 L380,214 L450,230 L520,176 L590,192 L660,128 L730,142 L800,88 L860,58 L860,372 L30,372 Z"
+                  />
+                  <path
+                    id="stockLine"
+                    d="M30,318 L100,286 L170,300 L240,252 L310,266 L380,214 L450,230 L520,176 L590,192 L660,128 L730,142 L800,88 L860,58"
+                  />
+                  <path id="stockProj" d="M860,58 L898,38" />
+
+                  <circle class="sp-pt" cx="240" cy="252" r="4" />
+                  <circle class="sp-pt" cx="450" cy="230" r="4" />
+                  <circle class="sp-pt" cx="660" cy="128" r="4" />
+                  <circle class="sp-pt" cx="860" cy="58" r="4" />
+                  <text class="sl" x="60" y="368">09:15 AM</text>
+                  <text class="sl" x="430" y="368">12:30 PM</text>
+                  <text class="sl" x="812" y="368">03:30 PM</text>
+                </svg>
+
+                <div class="tick-col" aria-hidden="true">
+                  <div class="tk">
+                    <span class="mono">NIFTY 50</span><span class="tk-v" data-tk="24">—</span>
+                  </div>
+                  <div class="tk">
+                    <span class="mono">SENSEX</span><span class="tk-v" data-tk="81">—</span>
+                  </div>
+                  <div class="tk">
+                    <span class="mono">BANK NIFTY</span><span class="tk-v" data-tk="51">—</span>
+                  </div>
+                  <div class="tk">
+                    <span class="mono">INFOSYS</span><span class="tk-v" data-tk="1">—</span>
+                  </div>
+                </div>
+                <p class="mono feed-note">PREDICTIVE TREND ENGINE // CONFIDENCE SCORE: 94.2%</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="case-ui" aria-hidden="true">
+            <span id="caseIdx">01</span>
+            <span class="case-bar"><i id="caseFill"></i></span>
+            <span id="caseTotal">08</span>
+          </div>
         </div>
+
       </section>
 
       <!-- CERTIFICATIONS ARCHIVE -->
@@ -919,7 +958,6 @@
         </div>
 
         <div class="cert-list">
-          <!-- ARC-001: PYTHON DJANGO FULL STACK (FUTURA LABS) -->
           <article class="doc" data-cursor="OPEN FILE">
             <button class="doc-head" aria-expanded="false">
               <span class="d-no">ARCH-001</span>
@@ -955,7 +993,6 @@
             </div>
           </article>
 
-          <!-- ARC-002: REACT.JS FOR ECOMMERCE APPS (UDEMY) -->
           <article class="doc" data-cursor="OPEN FILE">
             <button class="doc-head" aria-expanded="false">
               <span class="d-no">ARCH-002</span>
@@ -991,7 +1028,6 @@
             </div>
           </article>
 
-          <!-- ARC-003: THE COMPLETE FULL STACK BOOTCAMP (UDEMY) -->
           <article class="doc" data-cursor="OPEN FILE">
             <button class="doc-head" aria-expanded="false">
               <span class="d-no">ARCH-003</span>
@@ -1027,7 +1063,6 @@
             </div>
           </article>
 
-          <!-- ARC-004: AI & MACHINE LEARNING INTERNSHIP (NEURAL TRANSFORMERS) -->
           <article class="doc" data-cursor="OPEN FILE">
             <button class="doc-head" aria-expanded="false">
               <span class="d-no">ARCH-004</span>
@@ -1149,6 +1184,7 @@
           return;
         }
         gsap.registerPlugin(ScrollTrigger);
+        ScrollTrigger.config({ ignoreMobileResize: true });
         gsap.defaults({ ease: "power3.out" });
 
         /* Theme Toggle Engine */
@@ -1162,7 +1198,9 @@
 
         function applyTheme(target) {
           document.documentElement.setAttribute("data-theme", target);
-          localStorage.setItem("theme", target);
+          try {
+            localStorage.setItem("theme", target);
+          } catch (e) {}
           if (target === "dark") {
             themeLabel.textContent = "LIGHT";
             themeIconPath.setAttribute("d", SUN_PATH);
@@ -1172,7 +1210,13 @@
           }
         }
 
-        const currentTheme = localStorage.getItem("theme") || "dark";
+        const currentTheme = (function () {
+          try {
+            return localStorage.getItem("theme") || "dark";
+          } catch (e) {
+            return "dark";
+          }
+        })();
         applyTheme(currentTheme);
 
         themeToggle.addEventListener("click", () => {
@@ -1218,7 +1262,6 @@
           },
         ];
 
-        /* Complete 15 Tech items with Official Crisp SVG Icons */
         const TECH = [
           {
             id: "python",
@@ -1388,6 +1431,8 @@
           lenis = new Lenis({
             duration: 1.15,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smoothWheel: true,
+            syncTouch: false,
           });
           lenis.on("scroll", ScrollTrigger.update);
           gsap.ticker.add((t) => lenis.raf(t * 1000));
@@ -1412,6 +1457,7 @@
 
         /* Dynamic Curved Glass Nav Morph */
         const navHolder = qs("#navHolder");
+        const header = qs("#header");
         window.addEventListener(
           "scroll",
           () => {
@@ -1589,7 +1635,7 @@
             .to("#intro", { clipPath: "inset(0 0 100% 0)", duration: 1, ease: "power4.inOut" }, "-=0.2");
         })();
 
-        /* Technology Constellation with Accurate Dynamic Coordinates */
+        /* Technology Constellation */
         (function initTechConstellation() {
           const wall = qs("#techWall"),
             svg = qs("#wallSvg"),
@@ -1824,7 +1870,6 @@
               scrollTrigger: { trigger: ".about-stats", start: "top 88%" },
             });
 
-            /* Dedicated About Numbers Counting Animation */
             qsa("[data-count]").forEach((el) => {
               const target = +el.dataset.count;
               const obj = { val: 0 };
@@ -1883,178 +1928,215 @@
               scrollTrigger: { trigger: ".exp-impact", start: "top 85%" },
             });
 
-            /* UNIFIED HORIZONTAL PINNING ENGINE (MOBILE & LAPTOP) */
-            const track = qs("#caseTrack");
-            const getDist = () => track.scrollWidth - window.innerWidth + (window.innerWidth < 900 ? 30 : 0);
+            /* ==========================================================
+               SMOOTH VERTICAL STACKED CARD ENGINE — DESKTOP & MOBILE
+            ========================================================== */
+            const casePin = qs("#casePin");
+            const panels = qsa("#caseTrack .panel");
+            const totalPanels = panels.length;
 
-            const horiz = gsap.to(track, {
-              x: () => -getDist(),
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#casePin",
-                start: "top top",
-                end: () => "+=" + getDist(),
-                pin: true,
-                scrub: 0.8,
-                anticipatePin: 1,
-                invalidateOnRefresh: true,
-              },
-            });
+            if (casePin && totalPanels > 0) {
+              const caseIdxEl = qs("#caseIdx");
+              const caseTotalEl = qs("#caseTotal");
+              const caseFillEl = qs("#caseFill");
+              const wfItems = qsa("#wf li");
+              const wfFill = qs("#wfFill");
+              const archEdges = qsa(".arch .edge:not(.flow)");
+              const sLine = qs("#stockLine");
+              const sProj = qs("#stockProj");
 
-            const wfItems = qsa("#wf li"),
-              wfFill = qs("#wfFill");
-            function wfProgress(p) {
-              if (wfFill) gsap.set(wfFill, { scaleY: p });
-              wfItems.forEach((li, i) =>
-                li.classList.toggle("is-on", p >= (i + 0.5) / 8),
-              );
-            }
+              if (caseTotalEl) {
+                caseTotalEl.textContent = String(totalPanels).padStart(2, "0");
+              }
 
-            ScrollTrigger.create({
-              trigger: "#casePin",
-              start: "top top",
-              end: () => "+=" + getDist(),
-              scrub: true,
-              invalidateOnRefresh: true,
-              onUpdate: (s) => {
-                gsap.set("#caseFill", { scaleX: s.progress });
-                const idx = Math.min(8, Math.max(1, 1 + Math.floor(s.progress * 8)));
-                qs("#caseIdx").textContent = String(idx).padStart(2, "0");
-                const wfPanel = qs(".p-workflow");
-                if (
-                  wfPanel &&
-                  wfPanel.getBoundingClientRect().right > 0 &&
-                  wfPanel.getBoundingClientRect().left < innerWidth
-                ) {
-                  wfProgress(gsap.utils.clamp(0, 1, (s.progress - 0.5) / 0.25));
-                }
-              },
-            });
-
-            qsa(".case-track .rv").forEach((el) => {
-              gsap.from(el, {
-                y: 28,
-                opacity: 0,
-                duration: 0.7,
-                scrollTrigger: {
-                  trigger: el,
-                  containerAnimation: horiz,
-                  start: "left 85%",
-                },
+              // Initial state: only the first card is visible
+              panels.forEach((panel, i) => {
+                gsap.set(panel, {
+                  zIndex: i + 1,
+                  yPercent: i === 0 ? 0 : 105,
+                  scale: 1,
+                  autoAlpha: i === 0 ? 1 : 0,
+                  force3D: true,
+                });
               });
-            });
 
-            const archPanel = qs(".p-arch");
-            qsa(".arch .edge:not(.flow)").forEach((p) => {
-              const l = p.getTotalLength();
-              gsap.set(p, { strokeDasharray: l, strokeDashoffset: l });
-            });
-            gsap.to(".arch .edge:not(.flow)", {
-              strokeDashoffset: 0,
-              stagger: 0.08,
-              ease: "none",
-              scrollTrigger: {
-                trigger: archPanel,
-                containerAnimation: horiz,
-                start: "left 75%",
-                end: "left 25%",
-                scrub: true,
-              },
-            });
-            gsap.from(".arch-node", {
-              opacity: 0,
-              y: 10,
-              stagger: 0.08,
-              duration: 0.5,
-              scrollTrigger: {
-                trigger: archPanel,
-                containerAnimation: horiz,
-                start: "left 70%",
-              },
-            });
-            gsap.from("#mockChart i", {
-              scaleY: 0.15,
-              transformOrigin: "bottom",
-              stagger: 0.04,
-              duration: 0.6,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: ".p-result",
-                containerAnimation: horiz,
-                start: "left 70%",
-              },
-            });
+              // Prepare architecture SVG edges
+              archEdges.forEach((p) => {
+                const len = p.getTotalLength();
+                gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+              });
 
-            // P02 RAILWAY ANIMATION
-            gsap.fromTo(
-              "#trainDot",
-              { left: "0%" },
-              {
-                left: "100%",
-                ease: "none",
+              if (sLine && sProj) {
+                const sLen = sLine.getTotalLength();
+                const pLen = sProj.getTotalLength();
+                gsap.set(sLine, { strokeDasharray: sLen, strokeDashoffset: sLen });
+                gsap.set(sProj, {
+                  strokeDasharray: pLen,
+                  strokeDashoffset: pLen,
+                  opacity: 0,
+                });
+              }
+
+              // Smooth scroll distance tuned for desktop and mobile
+              const stackScrollDist = () =>
+                Math.max(1, totalPanels - 1) *
+                Math.round(window.innerHeight * (isDesktop ? 1.05 : 0.95));
+
+              const stackTl = gsap.timeline({
+                defaults: { ease: "none" },
                 scrollTrigger: {
-                  trigger: "#projRail",
-                  start: "top 70%",
-                  end: "bottom 55%",
-                  scrub: 0.4,
+                  trigger: casePin,
+                  start: "top top",
+                  end: () => "+=" + stackScrollDist(),
+                  pin: true,
+                  scrub: 1.2,
+                  anticipatePin: 1,
+                  invalidateOnRefresh: true,
                   onUpdate: (s) => {
-                    const idx = Math.min(4, Math.floor(s.progress * 5 + 0.001));
-                    qsa(".station").forEach((st, i) =>
-                      st.classList.toggle("past", i <= idx),
+                    if (caseFillEl) gsap.set(caseFillEl, { scaleX: s.progress });
+
+                    const currentIdx = Math.min(
+                      totalPanels,
+                      Math.max(1, Math.round(s.progress * (totalPanels - 1)) + 1),
                     );
-                    gsap.set("#railProg", { scaleX: s.progress });
+                    if (caseIdxEl) {
+                      caseIdxEl.textContent = String(currentIdx).padStart(2, "0");
+                    }
+
+                    // Workflow timeline fill synced to its panel position
+                    const wfIndex = panels.findIndex((p) =>
+                      p.classList.contains("p-workflow"),
+                    );
+                    if (wfIndex > -1 && wfFill) {
+                      const step = 1 / Math.max(1, totalPanels - 1);
+                      const localP = gsap.utils.clamp(
+                        0,
+                        1,
+                        (s.progress - (wfIndex - 0.8) * step) / (step * 1.1),
+                      );
+                      gsap.set(wfFill, { scaleY: localP });
+                      wfItems.forEach((li, i) =>
+                        li.classList.toggle("is-on", localP >= (i + 0.45) / wfItems.length),
+                      );
+                    }
                   },
                 },
-              },
-            );
+              });
 
-            // P03 STOCK PREDICTOR CHART ANIMATION
-            const sLine = qs("#stockLine"),
-              sProj = qs("#stockProj");
-            if (sLine) {
-              const sLen = sLine.getTotalLength(),
-                pLen = sProj.getTotalLength();
-              gsap.set(sLine, {
-                strokeDasharray: sLen,
-                strokeDashoffset: sLen,
-              });
-              gsap.set(sProj, {
-                strokeDasharray: pLen,
-                strokeDashoffset: pLen,
-                opacity: 0,
-              });
-              gsap.to(sLine, {
-                strokeDashoffset: 0,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: "#projStock",
-                  start: "top 80%",
-                  end: "top 20%",
-                  scrub: 0.4,
-                },
-              });
-              gsap.to(sProj, {
-                strokeDashoffset: 0,
-                opacity: 1,
-                ease: "none",
-                scrollTrigger: {
-                  trigger: "#projStock",
-                  start: "top 30%",
-                  end: "top 0%",
-                  scrub: 0.4,
-                },
-              });
-              gsap.fromTo(
-                ".sp-pt",
-                { scale: 0, transformOrigin: "center" },
-                {
-                  scale: 1,
-                  stagger: 0.12,
-                  duration: 0.4,
-                  scrollTrigger: { trigger: "#projStock", start: "top 55%" },
-                },
-              );
+              // Animate each card sliding up over the previous card
+              panels.forEach((panel, i) => {
+                if (i === 0) return;
 
+                const prev = panels[i - 1];
+                const pos = i - 1;
+
+                stackTl.set(panel, { autoAlpha: 1 }, pos);
+
+                stackTl.to(
+                  panel,
+                  {
+                    yPercent: 0,
+                    duration: 1,
+                    ease: "power2.out",
+                    force3D: true,
+                  },
+                  pos,
+                );
+
+                stackTl.to(
+                  prev,
+                  {
+                    scale: isDesktop ? 0.94 : 0.95,
+                    opacity: 0.35,
+                    duration: 1,
+                    ease: "power2.out",
+                    force3D: true,
+                  },
+                  pos,
+                );
+
+                const reveals = qsa(".rv", panel);
+                if (reveals.length) {
+                  stackTl.fromTo(
+                    reveals,
+                    { y: 20, opacity: 0 },
+                    { y: 0, opacity: 1, stagger: 0.05, duration: 0.45, ease: "power2.out" },
+                    pos + 0.35,
+                  );
+                }
+
+                if (panel.classList.contains("p-arch") && archEdges.length) {
+                  stackTl.to(
+                    archEdges,
+                    { strokeDashoffset: 0, stagger: 0.05, duration: 0.6, ease: "none" },
+                    pos + 0.3,
+                  );
+                }
+
+                if (panel.classList.contains("p-result")) {
+                  const bars = qsa("#mockChart i", panel);
+                  if (bars.length) {
+                    stackTl.fromTo(
+                      bars,
+                      { scaleY: 0.15, transformOrigin: "bottom" },
+                      { scaleY: 1, stagger: 0.03, duration: 0.5, ease: "power2.out" },
+                      pos + 0.35,
+                    );
+                  }
+                }
+
+                if (panel.classList.contains("p-railway")) {
+                  const stations = qsa(".station", panel);
+                  const trainDot = qs("#trainDot", panel);
+                  const railProgress = qs("#railProg", panel);
+                  if (trainDot && railProgress && stations.length) {
+                    stackTl.fromTo(
+                      trainDot,
+                      { left: "0%" },
+                      {
+                        left: "100%",
+                        duration: 0.9,
+                        ease: "none",
+                        onUpdate: function () {
+                          const progress = this.progress();
+                          const stationIndex = Math.min(
+                            stations.length - 1,
+                            Math.floor(progress * stations.length),
+                          );
+                          stations.forEach((station, stationNumber) =>
+                            station.classList.toggle("past", stationNumber <= stationIndex),
+                          );
+                          gsap.set(railProgress, { scaleX: progress });
+                        },
+                      },
+                      pos + 0.15,
+                    );
+                  }
+                }
+
+                if (panel.classList.contains("p-stock") && sLine && sProj) {
+                  stackTl.to(
+                    sLine,
+                    { strokeDashoffset: 0, duration: 0.65, ease: "none" },
+                    pos + 0.2,
+                  );
+                  stackTl.to(
+                    sProj,
+                    { strokeDashoffset: 0, opacity: 1, duration: 0.3, ease: "none" },
+                    pos + 0.72,
+                  );
+                  stackTl.fromTo(
+                    qsa(".sp-pt", panel),
+                    { scale: 0, transformOrigin: "center" },
+                    { scale: 1, stagger: 0.08, duration: 0.35, ease: "power2.out" },
+                    pos + 0.35,
+                  );
+                }
+              });
+            }
+
+            const stockPanel = qs("#projStock");
+            if (stockPanel) {
               const tkVals = qsa(".tk-v"),
                 tkBase = [24850, 81620, 51940, 1640];
               let liveTk = false,
@@ -2081,7 +2163,7 @@
                   }
                 },
                 { rootMargin: "60px" },
-              ).observe(qs("#projStock"));
+              ).observe(stockPanel);
             }
 
             // Contact & Finale

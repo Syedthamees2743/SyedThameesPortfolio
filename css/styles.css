@@ -2529,6 +2529,230 @@ body.has-cursor [data-cursor] {
 }
 
 /* ============================================================
+   WORK / CASE STUDY — VERTICAL STACKED CARDS (DESKTOP & MOBILE)
+============================================================ */
+#work {
+  padding: 0;
+  position: relative;
+  overflow: clip;
+}
+
+.work-head {
+  padding: clamp(80px, 12vh, 160px) var(--pad) clamp(30px, 5vh, 70px);
+}
+
+.case-pin {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  clip-path: inset(0 0 0 0); /* Bottom / next cards veliya peek aagama thadukkum */
+  background: var(--bg);
+  touch-action: pan-y;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.case-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 10vh 5.5vw 9vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg);
+  border-top: 1px solid var(--line-2);
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  will-change: transform, opacity;
+  transform-origin: center top;
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.panel:not(:first-child) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+
+[data-theme="light"] .panel {
+  box-shadow: 0 -20px 50px rgba(17, 16, 14, 0.14);
+}
+
+.panel::-webkit-scrollbar {
+  display: none;
+}
+
+.panel:nth-child(even) {
+  background: var(--bg-2);
+}
+
+.panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent-3), transparent);
+  pointer-events: none;
+  opacity: 0.65;
+}
+
+.p-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  margin-bottom: clamp(14px, 2.5vh, 32px);
+  flex-shrink: 0;
+}
+
+.p-num {
+  font-family: var(--f-d);
+  font-weight: 600;
+  font-size: clamp(26px, 3.4vw, 54px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink-3);
+  transition: -webkit-text-stroke 0.4s;
+}
+
+.panel:hover .p-num {
+  -webkit-text-stroke: 1px var(--accent);
+}
+
+.p-label {
+  font-family: var(--f-m);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+
+.p-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+
+.case-ui {
+  position: absolute;
+  left: 5.5vw;
+  bottom: 3.5vh;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--f-m);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--line-2);
+  pointer-events: none;
+}
+
+.case-bar {
+  width: 120px;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.case-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+@media (max-width: 899px) {
+  .work-head {
+    padding: 60px var(--pad) 20px !important;
+  }
+
+  .case-pin {
+    height: 100svh !important;
+    overflow: hidden !important;
+    clip-path: inset(0 0 0 0);
+  }
+
+  .case-track {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .panel {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 11vh var(--pad) 10vh !important;
+    border-radius: 18px 18px 0 0 !important;
+    border-left: 0 !important;
+    border-right: 0 !important;
+    border-top: 1px solid var(--line-2) !important;
+    justify-content: flex-start !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .case-ui {
+    left: var(--pad) !important;
+    bottom: 2.2vh !important;
+    font-size: 9px !important;
+    padding: 5px 12px !important;
+  }
+
+  .case-bar {
+    width: 72px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case-pin {
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .panel {
+    position: relative !important;
+    inset: auto !important;
+    height: auto !important;
+    min-height: 70vh;
+    transform: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+  }
+  .case-ui {
+    display: none !important;
+  }
+}
+
+/* ============================================================
    PROJECTS EXHIBITION & UPGRADED CINEMATICS
 ============================================================ */
 .other {
@@ -4032,5 +4256,71 @@ body.has-cursor [data-cursor] {
   }
   .finale-portrait {
     width: 170px !important;
+  }
+}
+
+/* Project GitHub button row */
+.proj-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2.2vh;
+}
+
+.proj-actions .btn {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 10px;
+}
+
+/* Keep Railway & Stock Market compact inside stacked panels */
+.panel.p-railway .route {
+  display: block;
+  margin: 2.2vh 0 3vh;
+  height: 92px;
+}
+
+.panel.p-railway .rail-video-wrap {
+  min-height: 300px;
+  height: min(44vh, 380px);
+}
+
+.panel.p-stock .p-stock-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+}
+
+.panel.p-stock .chart-wrap {
+  padding: clamp(14px, 1.8vw, 26px);
+  max-width: 1100px;
+  width: 100%;
+}
+
+.panel.p-stock #stockSvg {
+  max-height: 42vh;
+}
+
+@media (max-width: 899px) {
+  .proj-actions .btn {
+    width: auto !important;
+    min-height: 42px;
+    padding: 0 18px;
+  }
+
+  .panel.p-railway .route {
+    display: block !important;
+    height: 92px;
+  }
+
+  .panel.p-railway .rail-video-wrap {
+    min-height: 200px !important;
+    height: 200px !important;
+  }
+
+  .panel.p-stock #stockSvg {
+    max-height: 260px;
   }
 }
