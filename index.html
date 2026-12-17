@@ -204,7 +204,13 @@
           <span class="as-line"><span class="w as-outline" id="asOutline">EXPERIENCES.</span></span>
         </h2>
         <div class="about-grid">
-          <figure class="about-fig">
+          <figure
+            class="about-fig"
+            role="button"
+            tabindex="0"
+            aria-label="Toggle photo color"
+            aria-pressed="false"
+          >
             <img
               src="./assets/images/WhatsApp Image.png"
               width="640"
@@ -1425,9 +1431,27 @@
         }
         renderData();
 
+        const aboutFigure = qs(".about-fig");
+        function toggleAboutPhoto() {
+          const isColor = aboutFigure.classList.toggle("is-color");
+          aboutFigure.setAttribute("aria-pressed", String(isColor));
+        }
+        aboutFigure.addEventListener("click", toggleAboutPhoto);
+        aboutFigure.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleAboutPhoto();
+          }
+        });
+
         /* Smooth Scroll Setup (Lenis) */
         let lenis = null;
-        if (!REDUCED && typeof Lenis !== "undefined") {
+        if (
+          !REDUCED &&
+          FINE &&
+          window.matchMedia("(min-width: 900px)").matches &&
+          typeof Lenis !== "undefined"
+        ) {
           lenis = new Lenis({
             duration: 1.15,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -1641,6 +1665,7 @@
             svg = qs("#wallSvg"),
             NS = "http://www.w3.org/2000/svg";
           const centers = new Map();
+          const connections = [];
 
           function measure() {
             centers.clear();
@@ -1654,41 +1679,78 @@
             });
           }
 
-          function drawLines(sel) {
-            svg.innerHTML = "";
-            const t = TECH.find((x) => x.id === sel.dataset.id);
-            const a = centers.get(sel);
-            if (!a) return;
-            t.rel.forEach((rid) => {
-              const el = wall.querySelector(`[data-id="${rid}"]`);
-              const b = centers.get(el);
-              if (!b) return;
-              const line = document.createElementNS(NS, "line");
+          function positionConnections() {
+            measure();
+            connections.forEach(({ line, from, to }) => {
+              const a = centers.get(from);
+              const b = centers.get(to);
+              if (!a || !b) return;
               line.setAttribute("x1", a.x);
               line.setAttribute("y1", a.y);
               line.setAttribute("x2", b.x);
               line.setAttribute("y2", b.y);
-              svg.appendChild(line);
               const len = Math.hypot(b.x - a.x, b.y - a.y);
-              line.style.strokeDasharray = len;
-              line.style.strokeDashoffset = len;
-              requestAnimationFrame(() => {
-                line.style.transition = "stroke-dashoffset .6s cubic-bezier(.6,0,.3,1)";
-                line.style.strokeDashoffset = "0";
-              });
+              line.dataset.length = String(len);
+              line.style.strokeDasharray = String(len);
             });
           }
 
-          function select(el) {
-            const t = TECH.find((x) => x.id === el.dataset.id);
-            qsa(".tech", wall).forEach((s) => {
-              const id = s.dataset.id,
-                rel = t.rel.includes(id);
-              s.classList.toggle("is-active", s === el);
-              s.classList.toggle("is-related", rel && s !== el);
-              s.classList.toggle("is-dim", s !== el && !rel);
+          function drawConnections() {
+            svg.innerHTML = "";
+            connections.length = 0;
+            const seen = new Set();
+            TECH.forEach((tech) => {
+              tech.rel.forEach((relatedId) => {
+                const key = [tech.id, relatedId].sort().join(":");
+                if (seen.has(key)) return;
+                seen.add(key);
+                const from = wall.querySelector(`[data-id="${tech.id}"]`);
+                const to = wall.querySelector(`[data-id="${relatedId}"]`);
+                if (!from || !to) return;
+                const line = document.createElementNS(NS, "line");
+                line.classList.add("wall-link");
+                svg.appendChild(line);
+                connections.push({ line, from, to });
+              });
             });
-            drawLines(el);
+            positionConnections();
+
+            if (REDUCED) {
+              connections.forEach(({ line }) => {
+                line.style.strokeDashoffset = "0";
+              });
+              return;
+            }
+
+            gsap.fromTo(
+              connections.map(({ line }) => line),
+              { strokeDashoffset: (_, line) => Number(line.dataset.length) },
+              {
+                strokeDashoffset: 0,
+                ease: "none",
+                stagger: 0.035,
+                scrollTrigger: {
+                  trigger: "#technology",
+                  start: "top 85%",
+                  end: "bottom 50%",
+                  scrub: 0.6,
+                  invalidateOnRefresh: true,
+                },
+              },
+            );
+          }
+
+          function select(el, highlight = true) {
+            const t = TECH.find((x) => x.id === el.dataset.id);
+            if (highlight) {
+              qsa(".tech", wall).forEach((s) => {
+                const id = s.dataset.id,
+                  rel = t.rel.includes(id);
+                s.classList.toggle("is-active", s === el);
+                s.classList.toggle("is-related", rel && s !== el);
+                s.classList.toggle("is-dim", s !== el && !rel);
+              });
+            }
             qs("#wrCat").textContent = t.cat;
             qs("#wrName").textContent = t.name;
             qs("#wrDesc").textContent = t.desc;
@@ -1701,16 +1763,15 @@
           }
 
           qsa(".tech", wall).forEach((el) => {
-            el.addEventListener("mouseenter", () => { measure(); select(el); });
-            el.addEventListener("focus", () => { measure(); select(el); });
-            el.addEventListener("click", () => { measure(); select(el); });
+            el.addEventListener("mouseenter", () => select(el));
+            el.addEventListener("focus", () => select(el));
+            el.addEventListener("click", () => select(el));
           });
 
           qs("#wrRel").addEventListener("click", (e) => {
             const b = e.target.closest("[data-rel]");
             if (!b) return;
             const el = wall.querySelector(`[data-id="${b.dataset.rel}"]`);
-            measure();
             if (el) select(el);
           });
 
@@ -1730,27 +1791,35 @@
                 el.style.setProperty("--px", (dx / d) * f * 12 + "px");
                 el.style.setProperty("--py", (dy / d) * f * 10 + "px");
               });
+              positionConnections();
             });
           }
 
-          wall.addEventListener("pointermove", (e) => handleMove(e.clientX, e.clientY));
-          wall.addEventListener("touchmove", (e) => {
-            if (e.touches[0]) handleMove(e.touches[0].clientX, e.touches[0].clientY);
-          }, { passive: true });
+          if (FINE && !REDUCED) {
+            wall.addEventListener("pointermove", (e) => handleMove(e.clientX, e.clientY));
+            wall.addEventListener("pointerleave", () => {
+              qsa(".tech", wall).forEach((el) => {
+                el.style.setProperty("--px", "0px");
+                el.style.setProperty("--py", "0px");
+              });
+              positionConnections();
+            });
+          }
 
-          wall.addEventListener("pointerleave", () =>
-            qsa(".tech", wall).forEach((el) => {
-              el.style.setProperty("--px", "0px");
-              el.style.setProperty("--py", "0px");
-            }),
-          );
-
-          addEventListener("resize", measure);
-          if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+          addEventListener("resize", () => {
+            positionConnections();
+            ScrollTrigger.refresh();
+          });
+          if (document.fonts && document.fonts.ready) {
+            document.fonts.ready.then(() => {
+              positionConnections();
+              ScrollTrigger.refresh();
+            });
+          }
           setTimeout(() => {
-            measure();
+            drawConnections();
             const initNode = qs(".tech.t1", wall);
-            if (initNode) select(initNode);
+            if (initNode) select(initNode, false);
           }, 600);
         })();
 

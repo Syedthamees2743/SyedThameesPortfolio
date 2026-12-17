@@ -1145,6 +1145,7 @@ body.has-cursor [data-cursor] {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 10px;
+  cursor: pointer;
 }
 
 .about-fig img {
@@ -1171,6 +1172,11 @@ body.has-cursor [data-cursor] {
     filter: grayscale(0) brightness(0.95);
     transform: scale(1.02);
   }
+}
+
+.about-fig.is-color img {
+  filter: grayscale(0) brightness(0.95);
+  transform: scale(1.02);
 }
 
 .about-copy p {
@@ -1521,7 +1527,7 @@ body.has-cursor [data-cursor] {
   stroke: var(--accent);
   stroke-width: 1.5;
   stroke-linecap: round;
-  opacity: 0.75;
+  opacity: 0.42;
 }
 
 .wall {
@@ -4109,24 +4115,31 @@ body.has-cursor [data-cursor] {
     height: 100svh !important;
     position: relative;
     overflow: hidden;
+    width: 100% !important;
   }
   .case-track {
-    display: flex !important;
-    flex-direction: row !important;
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
     height: 100% !important;
     will-change: transform;
   }
   .panel {
-    width: 92vw !important;
-    margin-right: 4vw;
-    height: 82svh !important;
-    max-height: 82svh !important;
-    margin-top: 9svh;
-    padding: 24px 20px !important;
-    border: 1px solid var(--line-2) !important;
-    border-radius: 16px !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: 100% !important;
+    max-height: 100% !important;
+    margin: 0 !important;
+    padding: 76px var(--pad) calc(82px + env(safe-area-inset-bottom)) !important;
+    border: 0 !important;
+    border-top: 1px solid var(--line-2) !important;
+    border-radius: 0 !important;
     background: var(--bg-2) !important;
+    justify-content: flex-start !important;
     overflow-y: auto !important;
+    overflow-x: hidden !important;
     -webkit-overflow-scrolling: touch;
     flex-shrink: 0 !important;
   }
@@ -4278,6 +4291,7 @@ body.has-cursor [data-cursor] {
   display: block;
   margin: 2.2vh 0 3vh;
   height: 92px;
+  flex: 0 0 92px;
 }
 
 .panel.p-railway .rail-video-wrap {
@@ -4312,7 +4326,9 @@ body.has-cursor [data-cursor] {
 
   .panel.p-railway .route {
     display: block !important;
-    height: 92px;
+    height: 92px !important;
+    min-height: 92px !important;
+    flex: 0 0 92px !important;
   }
 
   .panel.p-railway .rail-video-wrap {
